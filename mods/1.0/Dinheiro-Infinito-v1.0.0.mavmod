@@ -1,0 +1,22 @@
+{
+  "format": "mavmod-1",
+  "manifest": {
+    "id": "dinheiro-infinito",
+    "name": "Dinheiro Infinito",
+    "version": "1.0.0",
+    "author": "Kaio",
+    "apiVersion": 1,
+    "entry": "mod.js",
+    "entries": [
+      "mod.js"
+    ]
+  },
+  "files": [
+    {
+      "path": "mod.js",
+      "encoding": "utf8",
+      "mime": "application/javascript",
+      "data": "(() => {\n  'use strict';\n\n  const MOD_ID = 'dinheiro-infinito';\n  const MONEY_CAP = 999999999;\n\n  if (!window.MAVMods) {\n    throw new Error('MAV Mods API não encontrada.');\n  }\n\n  MAVMods.register({\n    id: MOD_ID,\n    name: 'Dinheiro Infinito',\n    version: '1.0.0',\n    author: 'Kaio',\n    apiVersion: 1,\n    description: 'Mantém o dinheiro em 999.999.999 durante a partida.'\n  });\n\n  const refillMoney = () => {\n    const context = MAVMods.context();\n    const game = context && context.Game;\n    if (!game) return;\n    if (!Number.isFinite(Number(game.money)) || Number(game.money) < MONEY_CAP) {\n      game.money = MONEY_CAP;\n    }\n  };\n\n  MAVMods.on('game:init', refillMoney);\n  MAVMods.on('phase:start', refillMoney);\n  MAVMods.on('game:update', refillMoney);\n\n  refillMoney();\n  MAVMods.notify('Dinheiro infinito ativado.', 2.2);\n})();"
+    }
+  ]
+}
